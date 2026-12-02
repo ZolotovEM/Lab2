@@ -8,9 +8,11 @@ WHERE ct.packaging = 'Конверт';
 SELECT type_code, type_name
 FROM correspondence_types
 WHERE 
-    ((min_length + max_length) / 2.0) = ((min_width + max_width) / 2.0)
+    ((min_length + max_length) / (min_width + max_width) = ((min_width + max_width) / (min_height + max_height)))
     AND 
-    ((min_width + max_width) / 2.0) = ((min_height + max_height) / 2.0);
+    ((min_width + max_width) / (min_length + max_length) = ((min_length + max_length) / (min_height + max_height)))
+    AND
+    ((min_height + max_height) / (min_length + max_length) = ((min_length + max_length) / (min_width + max_width)))
 
 Задание 3. Создать таблицу, содержащую данные 1 запроса с указанием веса, длины, ширины и высоты, а также всей информации о видах корреспонденции.
 DROP TABLE IF EXISTS new_correspondence_report;
