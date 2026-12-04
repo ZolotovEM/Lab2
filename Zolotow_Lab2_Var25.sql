@@ -20,11 +20,20 @@ WHERE
     avg_length / NULLIF(avg_width, 0)
         = avg_width / NULLIF(avg_height, 0)
 
+    OR avg_length / NULLIF(avg_height, 0)
+        = avg_height / NULLIF(avg_width, 0)
+
+    OR avg_width / NULLIF(avg_length, 0)
+        = avg_length / NULLIF(avg_height, 0)
+
     OR avg_width / NULLIF(avg_height, 0)
         = avg_height / NULLIF(avg_length, 0)
 
     OR avg_height / NULLIF(avg_length, 0)
-        = avg_length / NULLIF(avg_width, 0);
+        = avg_length / NULLIF(avg_width, 0)
+
+    OR avg_height / NULLIF(avg_width, 0)
+        = avg_width / NULLIF(avg_length, 0);
 
 Задание 3. Создать таблицу, содержащую данные 1 запроса с указанием веса, длины, ширины и высоты, а также всей информации о видах корреспонденции.
 DROP TABLE IF EXISTS new_correspondence_report;
