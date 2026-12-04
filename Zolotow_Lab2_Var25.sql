@@ -5,7 +5,6 @@ JOIN correspondence_types ct ON c.type_code = ct.type_code
 WHERE ct.packaging = 'Конверт';
 
 Задание 2. Вывести виды корреспонденции, для которых средние значения длины, ширины и высоты являются пропорциональными.
-
 WITH averages AS (
     SELECT
         type_code,
