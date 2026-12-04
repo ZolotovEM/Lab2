@@ -5,14 +5,27 @@ JOIN correspondence_types ct ON c.type_code = ct.type_code
 WHERE ct.packaging = 'Конверт';
 
 Задание 2. Вывести виды корреспонденции, для которых средние значения длины, ширины и высоты являются пропорциональными.
+
+WITH averages AS (
+    SELECT
+        type_code,
+        type_name,
+        (min_length::numeric + max_length) / 2 AS avg_length,
+        (min_width::numeric + max_width) / 2 AS avg_width,
+        (min_height::numeric + max_height) / 2 AS avg_height
+    FROM correspondence_types
+)
 SELECT type_code, type_name
-FROM correspondence_types
-WHERE 
-    (min_length + max_length)::numeric
-        / NULLIF(min_width + max_width, 0)
-    =
-    (min_width + max_width)::numeric
-        / NULLIF(min_height + max_height, 0);
+FROM averages
+WHERE
+    avg_length / NULLIF(avg_width, 0)
+        = avg_width / NULLIF(avg_height, 0)
+
+    OR avg_width / NULLIF(avg_height, 0)
+        = avg_height / NULLIF(avg_length, 0)
+
+    OR avg_height / NULLIF(avg_length, 0)
+        = avg_length / NULLIF(avg_width, 0);
 
 Задание 3. Создать таблицу, содержащую данные 1 запроса с указанием веса, длины, ширины и высоты, а также всей информации о видах корреспонденции.
 DROP TABLE IF EXISTS new_correspondence_report;
